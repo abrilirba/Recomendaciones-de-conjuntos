@@ -238,5 +238,9 @@ El sistema implementa políticas RLS en Supabase para:
 - Los asesores solo acceden a consultas asignadas
 - Administradores tienen acceso completo
 
+<img width="517" height="813" alt="StyleMatch_Home" src="https://github.com/user-attachments/assets/3049102c-f439-4fc6-8672-d68b66e85956" />
+<img width="1295" height="813" alt="StyleMatch_Dashboard" src="https://github.com/user-attachments/assets/e129d85e-de17-4cb0-ac9b-7d5d98120e92" />
+<img width="1019" height="813" alt="StyleMatch_Colorimetry" src="https://github.com/user-attachments/assets/2c80f326-5c8e-4021-bc6a-40f4f44ab65e" />
+<img width="1169" height="806" alt="StyleMatch_generator" src="https://github.com/user-attachments/assets/fe931c49-6fd2-4138-913c-04cfc8321cee" />
 
 Construido con Next.js, React, Drizzle ORM
