@@ -2,7 +2,7 @@
 
 StyleMatch es una aplicación completa de recomendaciones de moda personalizada que utiliza análisis de colorimetría, preferencias de estilo y algoritmos inteligentes para generar outfits perfectos.
 
-## Características Principales
+## Características
 
 ### 1. Sistema de Autenticación
 - Páginas de login y registro completamente funcionales
@@ -75,44 +75,16 @@ StyleMatch es una aplicación completa de recomendaciones de moda personalizada 
 - **ORM:** Drizzle ORM
 - **Autenticación:** Supabase Auth
 
-## Variables de Entorno Requeridas
-
-Para que la aplicación funcione correctamente, necesitas configurar las siguientes variables de entorno:
-
-### Obligatorias
+## Variables de Entorno 
 
 1. **NEXT_PUBLIC_SUPABASE_URL**
-   - URL de tu proyecto Supabase
-   - Ejemplo: `https://tuproyecto.supabase.co`
-   - Encuéntrala en: Supabase Dashboard → Settings → API → Project URL
+   - URL del proyecto en Supabase
 
 2. **NEXT_PUBLIC_SUPABASE_ANON_KEY**
    - Clave pública (anon key) de Supabase
-   - Es segura para uso en el cliente
-   - Encuéntrala en: Supabase Dashboard → Settings → API → anon/public key
 
 3. **DATABASE_URL**
    - URL de conexión a la base de datos PostgreSQL
-   - Formato: `postgresql://user:password@host:port/database`
-   - Para Supabase: Dashboard → Settings → Database → Connection string (Direct)
-
-### Opcionales
-
-4. **NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL**
-   - URL de redirección para desarrollo local
-   - Ejemplo: `http://localhost:3000/dashboard`
-
-5. **NEXT_PUBLIC_SITE_URL**
-   - URL base en producción
-   - Ejemplo: `https://tudominio.com`
-
-### Configuración en v0
-
-Agrega estas variables desde la sección **"Vars"** del sidebar en la interfaz de v0.
-
-### Configuración en Vercel
-
-Al desplegar en Vercel, configúralas en: Project Settings → Environment Variables
 
 ## Base de Datos con Drizzle ORM
 
@@ -131,7 +103,7 @@ El esquema completo incluye:
 - **ASESOR**: Profesionales de estilo
 - **CONSULTA**: Sesiones de asesoría
 
-Ver esquema detallado en: `lib/db/schema.ts`
+Esquema en: `lib/db/schema.ts`
 
 ### Comandos de Drizzle
 
@@ -155,11 +127,13 @@ Todas las operaciones de base de datos están en Server Actions:
 - `lib/db/prenda-queries.ts` - Catálogo de productos
 - `lib/db/conjunto-queries.ts` - Outfits y lookbook
 
-Ver guía completa en: `DRIZZLE_GUIDE.md`
+Guía completa en: `DRIZZLE_GUIDE.md`
 
 ## Estructura del Proyecto
 
-\`\`\`plaintext
+
+
+```plaintext
 app/
 ├── page.tsx                          # Landing page
 ├── login/                            # Autenticación
@@ -206,20 +180,16 @@ scripts/
 
 middleware.ts                         # Middleware de autenticación
 drizzle.config.ts                    # Configuración de Drizzle
-\`\`\`
+```
 
 ## Algoritmo de Recomendación
 
 El motor de recomendaciones (`lib/recommendation-engine.ts`) utiliza un sistema de scoring multi-factor:
 
-### Factores de Análisis
-
 1. **Colorimetría (40%)**: Compara los colores de las prendas con la paleta personal del usuario
 2. **Ocasión (25%)**: Evalúa si las prendas son apropiadas para la ocasión seleccionada
 3. **Estilo (20%)**: Verifica alineación con las preferencias de estilo del usuario
 4. **Temporada (15%)**: Considera la apropiabilidad climática y estacional
-
-### Funciones Principales
 
 - `generateRecommendations()`: Genera múltiples recomendaciones de outfits
 - `generateDailyRecommendation()`: Crea la recomendación del día basada en clima
@@ -261,70 +231,6 @@ Genera recomendaciones de outfits personalizadas.
 }
 \`\`\`
 
-## Próximos Pasos para Producción
-
-### 1. Integración con Supabase
-- Configurar autenticación con Supabase Auth
-- Crear esquema de base de datos para usuarios, outfits, productos
-- Implementar Row Level Security (RLS)
-- Migrar de datos mock a datos reales
-
-### 2. Sistema de Pagos
-- Integrar Stripe para procesamiento de pagos
-- Implementar checkout completo
-- Sistema de órdenes y seguimiento
-
-### 3. Imágenes y Media
-- Configurar Vercel Blob para almacenamiento de imágenes
-- Subir catálogo real de productos
-- Optimización de imágenes
-
-### 4. Funcionalidades Adicionales
-- Sistema de notificaciones
-- Chat en tiempo real con asesores
-- Análisis de colorimetría con IA (usando cámara)
-- Integración con APIs de clima
-- Compartir en redes sociales
-
-### 5. Optimizaciones
-- SEO y meta tags
-- Analytics y tracking
-- Testing automatizado
-- Caché y optimización de rendimiento
-
-## Inicio Rápido
-
-### Para Desarrollo
-
-1. **Configurar Variables de Entorno**
-   - Agrega las variables requeridas en la sección "Vars" de v0
-   - O crea un archivo `.env.local` con las variables
-
-2. **Ejecutar Scripts SQL** (opcional)
-   - Los scripts en `scripts/` crean el esquema completo
-   - Desde v0, puedes ejecutarlos directamente
-   - O ejecútalos desde Supabase SQL Editor
-
-3. **Generar y Aplicar Migraciones**
-\`\`\`bash
-npm run db:generate
-npm run db:push
-\`\`\`
-
-4. **Explorar con Drizzle Studio**
-\`\`\`bash
-npm run db:studio
-\`\`\`
-
-### Para Producción
-
-1. Conecta tu proyecto de Supabase
-2. Configura las variables de entorno en Vercel
-3. Despliega desde v0 con el botón "Publish"
-4. Ejecuta las migraciones de base de datos
-
-## Características de Seguridad
-
 ### Row Level Security (RLS)
 
 El sistema implementa políticas RLS en Supabase para:
@@ -332,32 +238,5 @@ El sistema implementa políticas RLS en Supabase para:
 - Los asesores solo acceden a consultas asignadas
 - Administradores tienen acceso completo
 
-### Validación de Stock
 
-El carrito de compras valida:
-- Disponibilidad de stock en tiempo real
-- Cantidades máximas por producto
-- Precios actualizados desde inventario
-
-### Autenticación Segura
-
-- Tokens JWT gestionados por Supabase
-- Refresh automático de sesiones
-- Middleware de protección de rutas
-- Cookies HTTP-only para mayor seguridad
-
-## Datos de Prueba
-
-El sistema incluye scripts SQL para poblar:
-- Estaciones y subestaciones de colorimetría
-- Catálogo de colores (100+ colores)
-- Estilos, temporadas y ocasiones
-- Productos de ejemplo (20+ prendas)
-- Asesores de muestra
-
----
-
-Construido con Next.js, React, Drizzle ORM y el poder de la IA para recomendaciones personalizadas.
-# Recomendaciones-de-conjuntos
-# Recomendaciones-de-conjuntos
-# Recomendaciones-de-conjuntos
+Construido con Next.js, React, Drizzle ORM
